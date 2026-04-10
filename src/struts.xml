@@ -1,0 +1,63 @@
+<!DOCTYPE struts PUBLIC "-//Apache Software Foundation//DTD Struts Configuration 2.5//EN"
+  "http://struts.apache.org/dtds/struts-2.5.dtd">
+
+<struts>
+  <constant name="struts.devMode" value="true"/>
+
+  <package name="default" namespace="/" extends="struts-default">
+    <action name="hello" class="com.poc.action.HelloAction">
+      <result>/WEB-INF/jsp/hello.jsp</result>
+    </action>
+    <action name="health-db" class="com.poc.action.HealthDbAction">
+    	<result>/WEB-INF/jsp/health/db.jsp</result>
+    	<result name="error">/WEB-INF/jsp/health/db.jsp</result>
+    </action>
+    <action name="login" class="com.poc.action.LoginAction" method="execute">
+    	<result name="input">/WEB-INF/jsp/auth/login.jsp</result>
+    	<result name="success" type="redirect">/chamados/listar</result>
+    </action>
+    <action name="login-autenticar" class="com.poc.action.LoginAction" method="autenticate">
+  		<result name="input">/WEB-INF/jsp/auth/login.jsp</result>
+  		<result name="success" type="redirect">/chamados/listar</result>
+	</action>
+	<action name="logout" class="com.poc.action.LogoutAction">
+		<result type="redirect">/login</result>
+	</action>
+
+  </package>
+  <package name="chamados" namespace="/chamados" extends="struts-default">
+  	<action name="listar" class="com.poc.action.TicketListAllAction">
+		<result>/WEB-INF/jsp/chamados/listar.jsp</result>
+		<result name="error">/WEB-INF/jsp/chamados/listar.jsp</result>
+	</action>
+	<action name="detalhe" class="com.poc.action.TicketDetailAction" method="execute">
+	  <result>/WEB-INF/jsp/chamados/detalhe.jsp</result>
+	  <result name="error">/WEB-INF/jsp/chamados/detalhe.jsp</result>
+	</action>
+	<action name="editar" class="com.poc.action.TicketUpdateAction" method="edit">
+	  <result name="input">/WEB-INF/jsp/chamados/editar.jsp</result>
+	  <result name="error">/WEB-INF/jsp/chamados/editar.jsp</result>
+	  <result name="login" type="redirect">/login</result>
+	</action>
+	<action name="atualizar" class="com.poc.action.TicketUpdateAction" method="update">
+	  <result name="input">/WEB-INF/jsp/chamados/editar.jsp</result>
+	  <result name="success" type="redirect">/chamados/listar</result>
+	  <result name="login" type="redirect">/login</result>
+	  <result name="error">/WEB-INF/jsp/chamados/editar.jsp</result>
+	</action>
+	<action name="excluir" class="com.poc.action.TicketSoftDeleteAction" method="execute">
+	  <result name="success" type="redirect">/chamados/listar</result>
+	  <result name="error" type="redirect">/chamados/listar</result>
+	  <result name="login" type="redirect">/login</result>
+	</action>
+	<action name="salvar" class="com.poc.action.TicketInsertAction" method="execute">
+	  <result name="input">/WEB-INF/jsp/chamados/novo.jsp</result>
+	  <result name="success" type="redirect">/chamados/listar</result>
+	  <result name="login" type="redirect">/login</result>
+	  <result name="error">/WEB-INF/jsp/chamados/novo.jsp</result>
+	</action>
+	<action name="novo">
+	  <result>/WEB-INF/jsp/chamados/novo.jsp</result>
+	</action>
+  </package>
+</struts>
