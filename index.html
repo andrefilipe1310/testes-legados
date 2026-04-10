@@ -333,7 +333,7 @@
     <main class="main">
       <section class="hero">
         <h2>Consulta rapida para o teste tecnico</h2>
-        <p>Pagina unica com todas as classes Java da POC. Use a busca lateral para filtrar e navegue como um caderno de referencia.</p>
+        <p>Pagina unica com classes Java, arquivos JSP e configuracoes XML da POC. Use a busca lateral para filtrar e navegue como um caderno de referencia.</p>
       </section>
 
       <section id="survivalGuide" class="card guide-card">
@@ -378,7 +378,17 @@
       "src/com/poc/model/Ticket.java",
       "src/com/poc/model/User.java",
       "src/com/poc/util/Db.java",
-      "src/com/poc/util/HashTool.java"
+      "src/com/poc/util/HashTool.java",
+      "src/struts.xml",
+      "WebContent/index.jsp",
+      "WebContent/WEB-INF/jsp/auth/login.jsp",
+      "WebContent/WEB-INF/jsp/chamados/detalhe.jsp",
+      "WebContent/WEB-INF/jsp/chamados/editar.jsp",
+      "WebContent/WEB-INF/jsp/chamados/listar.jsp",
+      "WebContent/WEB-INF/jsp/chamados/novo.jsp",
+      "WebContent/WEB-INF/jsp/health/db.jsp",
+      "WebContent/WEB-INF/jsp/hello.jsp",
+      "WebContent/WEB-INF/web.xml"
     ];
 
     const cardsEl = document.getElementById("cards");
@@ -555,7 +565,7 @@
 
     function updateResultInfo(visibleCount = SOURCE_FILES.length, filtered = false) {
       if (!filtered) {
-        resultInfo.textContent = SOURCE_FILES.length + " classes carregadas";
+        resultInfo.textContent = SOURCE_FILES.length + " arquivos carregados";
         return;
       }
       resultInfo.textContent = visibleCount + " resultado(s)";
